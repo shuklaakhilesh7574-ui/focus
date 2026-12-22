@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pearl White Gloss (Light Mode) -->
+    <color name="bg_obsidian">#F3F8FA</color>
+    <color name="surface_panel">#FFFFFF</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_elevated">#E8F3F7</color>
+    <color name="border_subtle">#CFE1E9</color>
+    <color name="accent_indigo">#0891B2</color>
+    <color name="accent_violet">#EA580C</color>
+    <color name="accent_emerald">#059669</color>
+    <color name="accent_amber">#D97706</color>
+    <color name="accent_rose">#E11D48</color>
+    <color name="accent_sky">#0284C7</color>
+    <color name="text_primary">#0A222E</color>
+    <color name="text_secondary">#486675</color>
+    <color name="text_muted">#6D8996</color>
+</resources>

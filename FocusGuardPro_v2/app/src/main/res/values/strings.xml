@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusGuard Pro</string>
+    <string name="accessibility_service_label">FocusGuard Pro App Lock</string>
+    <string name="accessibility_service_desc">Detects only when an app opens to enforce your daily timers. Banking and UPI payment apps are automatically ignored for safety.</string>
+    <string name="device_admin_desc">Prevents anyone from uninstalling FocusGuard Pro without your Owner Master PIN.</string>
+</resources>
