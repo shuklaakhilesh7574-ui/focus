@@ -60,17 +60,24 @@ object UsageTracker {
     fun getForegroundPackage(context: Context): String? {
         val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
         val end = System.currentTimeMillis()
-        val start = end - 10_000L
+        val start = end - 1_800_000L
         val events = usm.queryEvents(start, end)
         val event = UsageEvents.Event()
-        var lastPkg: String? = null
+        var lastResumedPkg: String? = null
+        var lastResumedTime = 0L
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
-                lastPkg = event.packageName
+            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED &&
+                event.timeStamp >= lastResumedTime
+            ) {
+                lastResumedPkg = event.packageName
+                lastResumedTime = event.timeStamp
             }
         }
-        return lastPkg
+        if (lastResumedPkg != null) return lastResumedPkg
+
+        val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, end - 3_600_000L, end)
+        return stats?.maxByOrNull { it.lastTimeUsed }?.packageName
     }
 
     fun formatDuration(seconds: Long): String {
