@@ -23,11 +23,20 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Find project root & Build Debug APK
+        run: |
+          SETTINGS=$(find . -name "settings.gradle.kts" | head -n 1)
+          echo "Found: $SETTINGS"
+          if [ -z "$SETTINGS" ]; then
+            echo "ERROR: settings.gradle.kts repo me kahin nahi mila!"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$SETTINGS")
+          cd "$PROJECT_DIR"
+          gradle assembleDebug --no-daemon
 
       - name: Upload FocusGuard Pro v3 APK
         uses: actions/upload-artifact@v4
         with:
           name: FocusGuardPro-v3-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
