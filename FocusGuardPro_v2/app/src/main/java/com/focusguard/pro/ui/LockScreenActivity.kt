@@ -93,12 +93,11 @@ class LockScreenActivity : AppCompatActivity() {
             binding.tvLockTitle.text = if (isStrictLock) "$appName Strictly Locked" else "$appName Locked"
             val limit = prefs.getAppLimitMinutes(targetPackage)
             val used = UsageTracker.formatDuration(UsageTracker.getTodayUsageSeconds(this, targetPackage))
-            binding.tvLockSubtitle.text = if (isStrictLock) {
-                "Used $used of ${limit}m limit.
-Strict Auto-Lock ON — cannot be unlocked until timer ends."
+          binding.tvLockSubtitle.text = if (isStrictLock) {
+                "Used $used of ${limit}m limit.\nStrict Auto-Lock ON — cannot be unlocked until timer ends."
             } else {
-                "Used $used of your ${limit}m daily limit.
-Only the Owner Master PIN can unlock this app."
+                "Used $used of your ${limit}m daily limit.\nOnly the Owner Master PIN can unlock this app."
+            }
             }
         } catch (_: Exception) {
             binding.tvLockTitle.text = if (isStrictLock) "App Strictly Locked" else "App Locked"
